@@ -60,7 +60,7 @@ body {
   background: none;
 }
 :is(.instrument,.demo-screen,.workspace-panel,.tool-inventory,.sequence-console,.download)::after { display: none; }
-.demo-screen { overflow: hidden; }
+.hero .instrument, .demo-screen { overflow: hidden; }
 .instrument-title, .demo-foot { background: var(--green-metal); color: #e1fff3; }
 
 .site-header nav a, .hero-action, .download-button, .feature-scroll-controls button,
