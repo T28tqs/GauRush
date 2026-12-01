@@ -62,7 +62,7 @@ components:
 
 The user-confirmed world combines retro-futuristic monitoring instruments with grainy ocean/chrome imagery. The later user-supplied Y2K metallic UI-kit reference refines that world with angular silver bevels and Orbitron titles. Near-black asymmetric consoles and cyan/amber/magenta instruments remain beneath the chrome layer. The text-free teal logo remains the identity anchor.
 
-The user-supplied looping background video and canvas studies supply atmosphere; real application recordings supply product evidence. The timeline remains explicitly illustrative. This document describes the final cascade: base retro.css (local site.css), then chrome.css, then kit-assets.css and kit.css. Base behavior remains retro.js (local site.js); kit.js connects the supplied tool artwork to real page workflows; background-media.js supplies embedded media and motion.js coordinates the final motion layer.
+The user-supplied looping background video and canvas studies supply atmosphere; real application recordings supply product evidence. The timeline remains explicitly illustrative. This document describes the final cascade: base retro.css (local site.css), then chrome.css, then kit-assets.css and kit.css. Base behavior remains retro.js (local site.js); background-media.js supplies embedded media and motion.js coordinates the final motion layer.
 
 **Key Characteristics:**
 - Cinematic image depth with double-beveled chamfered instruments.

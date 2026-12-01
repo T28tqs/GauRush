@@ -121,7 +121,7 @@ body {
   border-radius: inherit;
   background: radial-gradient(ellipse at 22% 14%, #d7fff0, transparent 18%), linear-gradient(168deg, #077559, #002319 50%, #48f462 57%, #032c20 74%);
 }
-.kit-orbit, .kit-star, .kit-formats, .kit-tool-links, .kit-barcode { filter: hue-rotate(65deg) saturate(1.45); }
+.kit-orbit, .kit-star { filter: hue-rotate(65deg) saturate(1.45); }
 .compatibility-grid > div { border-color: #4eae85; }
 
 @media(max-width:760px) {
