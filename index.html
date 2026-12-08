@@ -34,28 +34,83 @@
   background: var(--panel);
 }
 .blender-addon {
-  display: flex;
-  flex-wrap: wrap;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 18px 32px;
+  gap: clamp(24px, 4vw, 68px);
+  padding: clamp(24px, 5vw, 76px);
 }
-.blender-addon-copy {
-  flex: 1 1 34rem;
+.blender-addon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, #89d6ae 1px, transparent 1.5px) 0 0 / 15px 15px;
+  mask-image: radial-gradient(ellipse at 15% 0%, #000 0%, transparent 65%);
+  opacity: .23;
 }
-.blender-addon-copy p {
-  max-width: 66ch;
-  margin: 10px 0 0;
-}
-.blender-addon .blender-addon-requirement {
+.blender-addon .blender-addon-label {
   color: var(--cyan);
-  font-size: .875rem;
+  font: 600 .78rem var(--mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
 }
-.blender-addon .text-link {
+.blender-addon h2 {
+  margin: 0;
+  color: var(--ivory);
+  font: 600 clamp(1.9rem, 4vw, 4.25rem)/1.08 var(--display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.blender-addon-copy > p:not(.blender-addon-label) {
+  max-width: 55ch;
+  margin: 16px 0 0;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.6;
+}
+.blender-addon .blender-addon-store {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 44px;
+  padding: 8px 16px;
+  margin-top: 24px;
+  border: 1px solid #52786b;
+  border-radius: 999px;
+  color: var(--ivory);
+  background: #10261e;
+  font: 600 .9rem var(--mono);
+}
+.blender-addon-store:hover {
+  background: #214738;
+}
+.blender-addon-demo {
+  margin: 0;
+  min-width: 0;
+}
+.blender-addon-demo iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #52786b;
+  border-radius: 14px;
+  background: #050e0b;
+}
+@media (max-width: 850px) {
+  .blender-addon { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blender-addon::before { animation: blender-addon-drift 8s ease-in-out infinite alternate; }
+  .ambient-paused .blender-addon::before { animation-play-state: paused; }
+}
+@keyframes blender-addon-drift {
+  to { background-position: 24px 15px; opacity: .38; }
 }
 </style>
 </head>
@@ -227,11 +282,18 @@
 
 <section class="compatibility blender-addon" aria-labelledby="blender-addon-heading">
   <div class="blender-addon-copy">
+    <p class="blender-addon-label">Blender 5.3 Add-on</p>
     <h2 id="blender-addon-heading">4D Gaussian Splat Importer</h2>
-    <p>Finish editing your splats in GauRush, then take them into Blender. Export your edited animation as a numbered Gaussian PLY sequence and load it with the add-on to work with it on the Blender timeline. The add-on reads frames from disk and stores their paths in the project, keeping your .blend file lightweight.</p>
-    <p class="blender-addon-requirement">Requires Blender 5.3 or newer · Numbered Gaussian PLY sequences</p>
+    <p>Take your edited splat sequence from GauRush into Blender 5.3, which now supports Gaussian splat relighting.</p>
+    <p>Import your numbered Gaussian PLY frames as an animated sequence. The add-on reads them from disk for smooth timeline playback and keeps your .blend file lightweight. Watch the demo to see it in action.</p>
+    <a class="blender-addon-store" href="https://superhivemarket.com/products/4dgs">View on Superhive <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
-  <a class="text-link" href="https://superhivemarket.com/products/4dgs">View on Superhive <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <div class="blender-addon-demo">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/9gH40mAfCqk?si=8KyzAEsqznJw25Wd"
+      title="4D Gaussian Splat Importer demo for Blender 5.3" loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
 </section>
 
 <section class="download" id="download" aria-labelledby="download-heading">
