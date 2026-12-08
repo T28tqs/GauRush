@@ -33,6 +33,30 @@
   border: 1px solid var(--line);
   background: var(--panel);
 }
+.blender-addon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+}
+.blender-addon-copy {
+  flex: 1 1 34rem;
+}
+.blender-addon-copy p {
+  max-width: 66ch;
+  margin: 10px 0 0;
+}
+.blender-addon .blender-addon-requirement {
+  color: var(--cyan);
+  font-size: .875rem;
+}
+.blender-addon .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
 </style>
 </head>
 <body>
@@ -199,6 +223,15 @@
 <div><dt>Platform</dt><dd>Windows x64 desktop.</dd></div>
 <div><dt>Export</dt><dd>Export an edited frame or a full sequence, including SOG sequences.</dd></div>
 </dl>
+</section>
+
+<section class="compatibility blender-addon" aria-labelledby="blender-addon-heading">
+  <div class="blender-addon-copy">
+    <h2 id="blender-addon-heading">4D Gaussian Splat Importer</h2>
+    <p>Finish editing your splats in GauRush, then take them into Blender. Export your edited animation as a numbered Gaussian PLY sequence and load it with the add-on to work with it on the Blender timeline. The add-on reads frames from disk and stores their paths in the project, keeping your .blend file lightweight.</p>
+    <p class="blender-addon-requirement">Requires Blender 5.3 or newer · Numbered Gaussian PLY sequences</p>
+  </div>
+  <a class="text-link" href="https://superhivemarket.com/products/4dgs">View on Superhive <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </section>
 
 <section class="download" id="download" aria-labelledby="download-heading">
